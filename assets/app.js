@@ -147,8 +147,30 @@
     const status = $('#contactStatus');
     const button = $('button[type="submit"]', form);
 
-    if (name.length < 2 || name.length > 80 || email.length < 5 || email.length > 254 || message.length < 5 || message.length > 3000) {
-      status.textContent = t('contactRequired');
+    const fieldChecks = [
+      {
+        valid: name.length >= 2 && name.length <= 80,
+        element: form.elements.namedItem('name'),
+        label: currentLang === 'hi' ? 'नाम (कम से कम 2 अक्षर)' : 'Name (at least 2 characters)'
+      },
+      {
+        valid: email.length >= 5 && email.length <= 254,
+        element: form.elements.namedItem('email'),
+        label: currentLang === 'hi' ? 'ईमेल पता (कम से कम 5 अक्षर)' : 'Email address (at least 5 characters)'
+      },
+      {
+        valid: message.length >= 5 && message.length <= 3000,
+        element: form.elements.namedItem('message'),
+        label: currentLang === 'hi' ? 'मैसेज (कम से कम 5 अक्षर)' : 'Message (at least 5 characters)'
+      }
+    ];
+    const invalidFields = fieldChecks.filter(field => !field.valid);
+    if (invalidFields.length) {
+      const labels = invalidFields.map(field => field.label).join(', ');
+      status.textContent = currentLang === 'hi'
+        ? 'कृपया यह जानकारी जाँचें: ' + labels
+        : 'Please check these fields: ' + labels;
+      invalidFields[0].element?.focus();
       return;
     }
 
