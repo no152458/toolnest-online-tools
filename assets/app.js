@@ -197,10 +197,63 @@
 
   $('#messageList').addEventListener('click', async e => {
     if(!db)return;
-    const readButton=e.target.closest('[data-read-message]'); const deleteButton=e.target.closest('[data-delete-message]'); const deleteFileButton=e.target.closest('[data-delete-file]');
-    if(readButton){const id=readButton.dataset.readMessage;const {error}=await db.from('contact_messages').update({is_read:true}).eq('id',id);if(error){toast(error.message);return;}toast(t('messageMarked'));await loadMessages();}
-    if(deleteButton){if(!confirm(t('confirmDelete')))return;const {error}=await db.from('contact_messages').delete().eq('id',deleteButton.dataset.deleteMessage);if(error){toast(error.message);return;}toast(t('messageDeleted'));await loadMessages();}
-    if(deleteFileButton){if(!confirm(t('confirmDelete')))return;const id=deleteFileButton.dataset.deleteFile;const {data:file,error:findError}=await db.from('public_files').select('object_path').eq('id',id).single();if(findError||!file){toast(t('uploadFailed'));return;}const bucket=config.STORAGE_BUCKET||'public-files';const removed=await db.storage.from(bucket).remove([file.object_path]);if(removed.error){toast(removed.error.message);return;}const {error}=await db.from('public_files').delete().eq('id',id);if(error){toast(error.message);return;}toast(t('fileDeleted'));await loadAdminFiles();}
+    const readButton=e.target.closest('[data-read-message]');
+    const deleteButton=e.target.closest('[data-delete-message]');
+    if(readButton){
+      const id=readButton.dataset.readMessage;
+      const {error}=await db.from('contact_messages').update({is_read:true}).eq('id',id);
+      if(error){console.error(error);toast(error.message);return;}
+      toast(t('messageMarked'));
+      await loadMessages();
+    }
+    if(deleteButton){
+      if(!confirm(t('confirmDelete')))return;
+      const {error}=await db.from('contact_messages').delete().eq('id',deleteButton.dataset.deleteMessage);
+      if(error){console.error(error);toast(error.message);return;}
+      toast(t('messageDeleted'));
+      await loadMessages();
+    }
+  });
+
+  // File delete buttons are rendered inside #adminFileList, so they must be
+  // handled by this container (not the contact inbox #messageList).
+  $('#adminFileList').addEventListener('click', async e => {
+    const deleteFileButton=e.target.closest('[data-delete-file]');
+    if(!db || !deleteFileButton)return;
+    if(!confirm(t('confirmDelete')))return;
+
+    deleteFileButton.disabled=true;
+    const id=deleteFileButton.dataset.deleteFile;
+    const {data:file,error:findError}=await db.from('public_files')
+      .select('object_path').eq('id',id).single();
+
+    if(findError || !file){
+      console.error(findError);
+      toast(findError?.message || t('uploadFailed'));
+      deleteFileButton.disabled=false;
+      return;
+    }
+
+    const bucket=config.STORAGE_BUCKET||'public-files';
+    const {error:storageError}=await db.storage.from(bucket).remove([file.object_path]);
+    if(storageError){
+      console.error(storageError);
+      toast(storageError.message);
+      deleteFileButton.disabled=false;
+      return;
+    }
+
+    const {error:metadataError}=await db.from('public_files').delete().eq('id',id);
+    if(metadataError){
+      console.error(metadataError);
+      toast('File object deleted, but its library record could not be removed: '+metadataError.message);
+      await loadAdminFiles();
+      return;
+    }
+
+    toast(t('fileDeleted'));
+    await loadAdminFiles();
+    await loadFiles();
   });
 
   // Restore admin session on reload, but still verify database admin membership.
