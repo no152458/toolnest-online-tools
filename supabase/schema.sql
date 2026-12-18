@@ -68,7 +68,6 @@ on public.contact_messages for insert to anon, authenticated
 with check (
   char_length(trim(name)) between 2 and 80
   and char_length(trim(email)) between 5 and 254
-  and email ~* '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'
   and char_length(trim(message)) between 5 and 3000
 );
 
