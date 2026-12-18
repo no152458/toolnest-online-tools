@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A free Hindi and English online tools hub: text tools, JSON formatter, Base64, password generator and file downloads.">
+  <title>ToolNest — Free Online Tools</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%237c5cff'/%3E%3Cpath d='M25 30h50M50 30v43M35 73h30' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="ToolNest home"><span class="brand-mark">T</span><span>ToolNest<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#tools" data-i18n="navTools">Tools</a>
+      <a href="#files" data-i18n="navFiles">Files</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="languageToggle" type="button" aria-label="Change language">हिंदी</button>
+      <a class="admin-link" href="#admin"><span aria-hidden="true">♙</span><span data-i18n="admin">Admin</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span><span data-i18n="heroEyebrow">Simple · Fast · Free</span></div>
+        <h1 data-i18n="heroTitle">Useful tools.<br><span class="gradient-text">Zero fuss.</span></h1>
+        <p class="hero-lead" data-i18n="heroLead">A clean collection of everyday online tools. No account needed for the tools — just open and use.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#tools"><span data-i18n="exploreTools">Explore tools</span><span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="#files" data-i18n="browseFiles">Browse files</a>
+        </div>
+        <div class="hero-proof"><span class="proof-icon">✓</span><span data-i18n="heroProof">Free to use · Mobile friendly · Hindi + English</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-glass-card">
+          <div class="glass-top"><span></span><span></span><span></span><b>TOOLKIT / 01</b></div>
+          <div class="glass-symbol">✳</div>
+          <div class="glass-lines"><i></i><i></i><i></i></div>
+          <div class="glass-tags"><span>TEXT</span><span>JSON</span><span>BASE64</span></div>
+        </div>
+        <div class="float-chip chip-top">⌘ <span>Quick tools</span></div>
+        <div class="float-chip chip-bottom">✦ <span>Always free</span></div>
+      </div>
+    </section>
+
+    <section class="stats-row section-wrap" aria-label="Site highlights">
+      <div><strong>07</strong><span data-i18n="statTools">Useful tools</span></div>
+      <div><strong>02</strong><span data-i18n="statLanguages">Languages</span></div>
+      <div><strong>100%</strong><span data-i18n="statBrowser">Browser based tools</span></div>
+      <div><strong>0</strong><span data-i18n="statSignup">Sign-up required</span></div>
+    </section>
+
+    <section class="content-section section-wrap" id="tools">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-number">01</span><span data-i18n="toolsEyebrow">THE TOOLBOX</span></div><h2 data-i18n="toolsTitle">Pick a tool. Get it done.</h2><p data-i18n="toolsLead">Fast, practical utilities that run directly in your browser.</p></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="toolSearch" type="search" placeholder="Search tools..." data-i18n-placeholder="searchPlaceholder"><kbd>/</kbd></label>
+      </div>
+      <div class="tool-grid" id="toolGrid">
+        <article class="tool-card tool-card-wide" data-tool-card="case">
+          <div class="tool-card-head"><div class="tool-icon icon-violet">Aa</div><span class="tool-tag" data-i18n="tagText">TEXT</span></div>
+          <h3 data-i18n="caseTitle">Text Case Converter</h3><p data-i18n="caseLead">Switch text between uppercase, lowercase, title case and sentence case.</p>
+          <div class="tool-workspace"><textarea id="caseInput" rows="3" placeholder="Type or paste your text here..." data-i18n-placeholder="casePlaceholder"></textarea><div class="button-row wrap"><button class="small-button" data-case="upper" data-i18n="upper">UPPERCASE</button><button class="small-button" data-case="lower" data-i18n="lower">lowercase</button><button class="small-button" data-case="title" data-i18n="titleCase">Title Case</button><button class="small-button" data-case="sentence" data-i18n="sentenceCase">Sentence case</button></div><div class="tool-output-row"><span id="caseStatus" class="inline-status" data-i18n="ready">Ready</span><button class="text-button" id="copyCase" type="button" data-i18n="copyResult">Copy result ↗</button></div></div>
+        </article>
+
+        <article class="tool-card" data-tool-card="words">
+          <div class="tool-card-head"><div class="tool-icon icon-blue">≡</div><span class="tool-tag" data-i18n="tagText">TEXT</span></div>
+          <h3 data-i18n="wordTitle">Word Counter</h3><p data-i18n="wordLead">Count words, characters, sentences and reading time as you type.</p>
+          <textarea id="wordInput" rows="4" placeholder="Start typing..." data-i18n-placeholder="wordPlaceholder"></textarea>
+          <div class="metric-grid"><div><strong id="wordCount">0</strong><span data-i18n="words">Words</span></div><div><strong id="charCount">0</strong><span data-i18n="characters">Characters</span></div><div><strong id="sentenceCount">0</strong><span data-i18n="sentences">Sentences</span></div><div><strong id="readTime">0 min</strong><span data-i18n="readingTime">Reading time</span></div></div>
+        </article>
+
+        <article class="tool-card" data-tool-card="json">
+          <div class="tool-card-head"><div class="tool-icon icon-orange">{ }</div><span class="tool-tag" data-i18n="tagDeveloper">DEVELOPER</span></div>
+          <h3 data-i18n="jsonTitle">JSON Formatter</h3><p data-i18n="jsonLead">Format, minify and validate JSON data with one click.</p>
+          <textarea id="jsonInput" rows="4" spellcheck="false" placeholder='{"name":"ToolNest","free":true}'></textarea>
+          <div class="button-row wrap"><button class="small-button primary-small" id="jsonFormat" data-i18n="format">Format</button><button class="small-button" id="jsonMinify" data-i18n="minify">Minify</button><button class="small-button" id="jsonClear" data-i18n="clear">Clear</button></div>
+          <div class="tool-output-row"><span id="jsonStatus" class="inline-status" data-i18n="jsonWaiting">Waiting for JSON</span><button class="text-button" id="copyJson" type="button" data-i18n="copyResult">Copy result ↗</button></div>
+        </article>
+
+        <article class="tool-card" data-tool-card="base64">
+          <div class="tool-card-head"><div class="tool-icon icon-green">64</div><span class="tool-tag" data-i18n="tagDeveloper">DEVELOPER</span></div>
+          <h3 data-i18n="baseTitle">Base64 Encoder / Decoder</h3><p data-i18n="baseLead">Encode plain text to Base64 or decode it back. UTF-8 supported.</p>
+          <textarea id="baseInput" rows="4" placeholder="Enter text or Base64..." data-i18n-placeholder="basePlaceholder"></textarea>
+          <div class="button-row wrap"><button class="small-button primary-small" id="baseEncode" data-i18n="encode">Encode</button><button class="small-button" id="baseDecode" data-i18n="decode">Decode</button><button class="small-button" id="baseClear" data-i18n="clear">Clear</button></div>
+          <div class="tool-output-row"><span id="baseStatus" class="inline-status" data-i18n="ready">Ready</span><button class="text-button" id="copyBase" type="button" data-i18n="copyResult">Copy result ↗</button></div>
+        </article>
+
+        <article class="tool-card" data-tool-card="password">
+          <div class="tool-card-head"><div class="tool-icon icon-pink">✳</div><span class="tool-tag" data-i18n="tagSecurity">SECURITY</span></div>
+          <h3 data-i18n="passwordTitle">Password Generator</h3><p data-i18n="passwordLead">Create a random password in your browser.</p>
+          <div class="range-row"><label for="passwordLength" data-i18n="length">Length</label><strong id="passwordLengthValue">16</strong></div><input id="passwordLength" type="range" min="8" max="64" value="16">
+          <div class="check-grid"><label><input id="pwUpper" type="checkbox" checked> <span data-i18n="includeUpper">A–Z</span></label><label><input id="pwLower" type="checkbox" checked> <span data-i18n="includeLower">a–z</span></label><label><input id="pwNumbers" type="checkbox" checked> <span data-i18n="includeNumbers">0–9</span></label><label><input id="pwSymbols" type="checkbox" checked> <span data-i18n="includeSymbols">Symbols</span></label></div>
+          <div class="generated-output"><code id="passwordOutput">Click Generate</code><button class="copy-icon" id="copyPassword" aria-label="Copy password">▢</button></div><button class="small-button primary-small full-button" id="generatePassword" data-i18n="generatePassword">Generate password</button>
+        </article>
+
+        <article class="tool-card" data-tool-card="url">
+          <div class="tool-card-head"><div class="tool-icon icon-cyan">↗</div><span class="tool-tag" data-i18n="tagDeveloper">DEVELOPER</span></div>
+          <h3 data-i18n="urlTitle">URL Encoder / Decoder</h3><p data-i18n="urlLead">Safely encode or decode text for use in URLs.</p>
+          <textarea id="urlInput" rows="4" placeholder="Enter URL text..." data-i18n-placeholder="urlPlaceholder"></textarea>
+          <div class="button-row wrap"><button class="small-button primary-small" id="urlEncode" data-i18n="encode">Encode</button><button class="small-button" id="urlDecode" data-i18n="decode">Decode</button><button class="small-button" id="urlClear" data-i18n="clear">Clear</button></div>
+          <div class="tool-output-row"><span id="urlStatus" class="inline-status" data-i18n="ready">Ready</span><button class="text-button" id="copyUrl" data-i18n="copyResult">Copy result ↗</button></div>
+        </article>
+
+        <article class="tool-card" data-tool-card="html">
+          <div class="tool-card-head"><div class="tool-icon icon-yellow">&lt;/&gt;</div><span class="tool-tag" data-i18n="tagDeveloper">DEVELOPER</span></div>
+          <h3 data-i18n="htmlTitle">HTML Escape / Unescape</h3><p data-i18n="htmlLead">Convert special HTML characters to entities and back.</p>
+          <textarea id="htmlInput" rows="4" placeholder="Enter HTML or text..." data-i18n-placeholder="htmlPlaceholder"></textarea>
+          <div class="button-row wrap"><button class="small-button primary-small" id="htmlEscape" data-i18n="escapeHtml">Escape HTML</button><button class="small-button" id="htmlUnescape" data-i18n="unescapeHtml">Unescape</button><button class="small-button" id="htmlClear" data-i18n="clear">Clear</button></div>
+          <div class="tool-output-row"><span id="htmlStatus" class="inline-status" data-i18n="ready">Ready</span><button class="text-button" id="copyHtml" data-i18n="copyResult">Copy result ↗</button></div>
+        </article>
+      </div>
+      <div id="noTools" class="empty-state hidden" data-i18n="noTools">No matching tools. Try another search.</div>
+    </section>
+
+    <section class="content-section section-wrap files-section" id="files">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-number">02</span><span data-i18n="filesEyebrow">PUBLIC LIBRARY</span></div><h2 data-i18n="filesTitle">Files & downloads.</h2><p data-i18n="filesLead">Useful files shared by the site administrator.</p></div><div class="library-count" id="fileCount">0 <span data-i18n="filesAvailable">files available</span></div></div>
+      <div id="fileList" class="file-list"><div class="empty-state"><div class="empty-icon">⇩</div><strong data-i18n="noFilesTitle">Nothing uploaded yet</strong><p data-i18n="noFilesLead">New downloads will appear here when the admin publishes them.</p></div></div>
+    </section>
+
+    <section class="content-section section-wrap contact-section" id="contact">
+      <div class="contact-panel">
+        <div class="contact-copy"><div class="eyebrow"><span class="eyebrow-number">03</span><span data-i18n="contactEyebrow">SAY HELLO</span></div><h2 data-i18n="contactTitle">Have a question?<br><span class="gradient-text">Send a message.</span></h2><p data-i18n="contactLead">Found a bug or have an idea for a new tool? Send a note and it will reach the site admin.</p><div class="contact-note"><span>✉</span><span data-i18n="contactPrivacy">Your message is stored securely and only the admin can read it.</span></div></div>
+        <form id="contactForm" class="contact-form">
+          <label><span data-i18n="yourName">Your name</span><input name="name" type="text" maxlength="80" required placeholder="Name" data-i18n-placeholder="namePlaceholder"></label>
+          <label><span data-i18n="yourEmail">Email address</span><input name="email" type="email" maxlength="254" required placeholder="you@example.com"></label>
+          <label><span data-i18n="yourMessage">Message</span><textarea name="message" rows="4" maxlength="3000" required placeholder="How can we help?" data-i18n-placeholder="messagePlaceholder"></textarea></label>
+          <label class="hp-field" aria-hidden="true">Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+          <button class="button button-primary full-button" type="submit"><span data-i18n="sendMessage">Send message</span><span aria-hidden="true">↗</span></button>
+          <p id="contactStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap admin-section" id="admin">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-number">04</span><span data-i18n="privateArea">PRIVATE AREA</span></div><h2 data-i18n="adminTitle">Admin dashboard.</h2><p data-i18n="adminLead">Sign in to publish downloads and manage contact messages.</p></div><span class="secure-pill">🔒 <span data-i18n="adminOnly">Admin only</span></span></div>
+      <div class="admin-card" id="adminLoginCard">
+        <div class="admin-card-icon">♙</div><h3 data-i18n="adminSignIn">Administrator sign in</h3><p data-i18n="adminSignInLead">Use the email and password created in your Supabase project.</p>
+        <form id="adminLoginForm" class="admin-login-form"><label><span data-i18n="email">Email</span><input name="email" type="email" autocomplete="username" required></label><label><span data-i18n="password">Password</span><input name="password" type="password" autocomplete="current-password" required></label><button class="button button-primary full-button" type="submit" data-i18n="signIn">Sign in</button><p id="adminLoginStatus" class="form-status" role="status"></p></form>
+      </div>
+      <div class="admin-dashboard hidden" id="adminDashboard">
+        <div class="admin-toolbar"><div><strong data-i18n="dashboardReady">Dashboard ready</strong><span id="adminEmail"></span></div><button id="adminLogout" class="small-button" data-i18n="signOut">Sign out</button></div>
+        <div class="admin-columns">
+          <div class="admin-card"><div class="admin-card-head"><div><h3 data-i18n="publishFile">Publish a file</h3><p data-i18n="publishFileLead">Files are public and downloadable by visitors.</p></div><span class="tool-icon icon-green">⇧</span></div>
+            <form id="uploadForm" class="upload-form"><label><span data-i18n="displayName">Display name</span><input name="displayName" type="text" maxlength="120" required></label><label><span data-i18n="fileDescription">Description (optional)</span><input name="description" type="text" maxlength="300"></label><label class="file-picker"><span data-i18n="chooseFile">Choose file (max 25 MB)</span><input name="file" type="file" required></label><button class="button button-primary full-button" type="submit" data-i18n="uploadPublish">Upload & publish</button><p id="uploadStatus" class="form-status" role="status"></p></form><div class="admin-published"><h4 data-i18n="publishedFiles">Published files</h4><div id="adminFileList" class="message-list"><p class="muted" data-i18n="noFiles">No files yet.</p></div></div>
+          </div>
+          <div class="admin-card"><div class="admin-card-head"><div><h3 data-i18n="inbox">Contact inbox</h3><p data-i18n="inboxLead">Messages sent from the public contact form.</p></div><span class="tool-icon icon-blue">✉</span></div><div id="messageList" class="message-list"><p class="muted" data-i18n="noMessages">No messages yet.</p></div></div>
+        </div>
+      </div>
+      <p class="backend-notice" id="backendNotice"><span>ⓘ</span><span data-i18n="backendNotice">Backend is not configured yet. Browser tools work now. Follow README.md to connect Supabase and enable Admin, Contact and File Library.</span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">T</span><span>ToolNest<span class="brand-dot">.</span></span></a><p data-i18n="footerLine">Small tools. Big convenience.</p><div class="footer-links"><a href="#tools" data-i18n="navTools">Tools</a><a href="#files" data-i18n="navFiles">Files</a><a href="#admin" data-i18n="admin">Admin</a></div><span class="copyright">© <span id="year"></span> ToolNest</span></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
