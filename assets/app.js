@@ -239,8 +239,21 @@
       if (!file) throw new Error('This file record was not found. Refresh the page and try again.');
 
       const bucket = config.STORAGE_BUCKET || 'public-files';
-      const { error: storageError } = await db.storage.from(bucket).remove([file.object_path]);
-      if (storageError) throw storageError;
+
+      // Some old library entries may have metadata but no object in Storage.
+      // In that case, still allow the admin to remove the stale metadata row.
+      const storage = db.storage.from(bucket);
+      const { data: matchingObjects, error: listError } = await storage.list('', {
+        search: file.object_path,
+        limit: 10
+      });
+      if (listError) throw listError;
+
+      const objectExists = (matchingObjects || []).some(item => item.name === file.object_path);
+      if (objectExists) {
+        const { error: storageError } = await storage.remove([file.object_path]);
+        if (storageError) throw storageError;
+      }
 
       const { error: metadataError } = await db
         .from('public_files')
