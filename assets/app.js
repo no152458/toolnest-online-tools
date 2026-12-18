@@ -220,12 +220,15 @@
     const target = e.target instanceof Element ? e.target : null;
     const deleteFileButton = target?.closest('[data-delete-file]');
     if (!db || !deleteFileButton) return;
-    if (!isAdmin) { toast(t('loginRequired')); return; }
     if (!confirm(t('confirmDelete'))) return;
 
     deleteFileButton.disabled = true;
     const id = deleteFileButton.dataset.deleteFile;
     try {
+      const { data: authData, error: authError } = await db.auth.getUser();
+      if (authError || !authData?.user) throw new Error(t('loginRequired'));
+      await verifyAdmin(authData.user);
+
       const { data: file, error: findError } = await db
         .from('public_files')
         .select('id, object_path')
