@@ -136,15 +136,35 @@
 
   // Contact messages: public INSERT only; RLS limits who can read them.
   $('#contactForm').addEventListener('submit', async e => {
-    e.preventDefault(); if(!requireBackend()) return;
-    const form=e.currentTarget; const values=Object.fromEntries(new FormData(form).entries());
-    if(values.website) return; // honeypot
-    if(!values.name?.trim() || !values.email?.trim() || !values.message?.trim()){ $('#contactStatus').textContent=t('contactRequired'); return; }
-    const button=$('button[type="submit"]',form); button.disabled=true; $('#contactStatus').textContent=t('loading');
-    const {error}=await db.from('contact_messages').insert({name:values.name.trim(),email:values.email.trim(),message:values.message.trim()});
-    button.disabled=false;
-    if(error){console.error(error);$('#contactStatus').textContent=t('messageFailed');}
-    else{form.reset();$('#contactStatus').textContent=t('messageSent');}
+    e.preventDefault();
+    if (!requireBackend()) return;
+
+    const form = e.currentTarget;
+    const values = Object.fromEntries(new FormData(form).entries());
+    const name = String(values.name || '').trim();
+    const email = String(values.email || '').trim();
+    const message = String(values.message || '').trim();
+    const status = $('#contactStatus');
+    const button = $('button[type="submit"]', form);
+
+    if (name.length < 2 || name.length > 80 || email.length < 5 || email.length > 254 || message.length < 5 || message.length > 3000) {
+      status.textContent = t('contactRequired');
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = t('loading');
+    try {
+      const { error } = await db.from('contact_messages').insert({ name, email, message });
+      if (error) throw error;
+      form.reset();
+      status.textContent = t('messageSent');
+    } catch (error) {
+      console.error('ToolNest contact form failed:', error);
+      status.textContent = 'Message could not be sent: ' + (error?.message || 'Network error. Please try again.');
+    } finally {
+      button.disabled = false;
+    }
   });
 
   // Admin sign-in and dashboard
