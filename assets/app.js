@@ -215,45 +215,46 @@
     }
   });
 
-  // File delete buttons are rendered inside #adminFileList, so they must be
-  // handled by this container (not the contact inbox #messageList).
-  $('#adminFileList').addEventListener('click', async e => {
-    const deleteFileButton=e.target.closest('[data-delete-file]');
-    if(!db || !deleteFileButton)return;
-    if(!confirm(t('confirmDelete')))return;
+  // Handle file deletes at document level so clicks keep working after list re-renders.
+  document.addEventListener('click', async e => {
+    const target = e.target instanceof Element ? e.target : null;
+    const deleteFileButton = target?.closest('[data-delete-file]');
+    if (!db || !deleteFileButton) return;
+    if (!isAdmin) { toast(t('loginRequired')); return; }
+    if (!confirm(t('confirmDelete'))) return;
 
-    deleteFileButton.disabled=true;
-    const id=deleteFileButton.dataset.deleteFile;
-    const {data:file,error:findError}=await db.from('public_files')
-      .select('object_path').eq('id',id).single();
+    deleteFileButton.disabled = true;
+    const id = deleteFileButton.dataset.deleteFile;
+    try {
+      const { data: file, error: findError } = await db
+        .from('public_files')
+        .select('id, object_path')
+        .eq('id', id)
+        .maybeSingle();
 
-    if(findError || !file){
-      console.error(findError);
-      toast(findError?.message || t('uploadFailed'));
-      deleteFileButton.disabled=false;
-      return;
+      if (findError) throw findError;
+      if (!file) throw new Error('This file record was not found. Refresh the page and try again.');
+
+      const bucket = config.STORAGE_BUCKET || 'public-files';
+      const { error: storageError } = await db.storage.from(bucket).remove([file.object_path]);
+      if (storageError) throw storageError;
+
+      const { error: metadataError } = await db
+        .from('public_files')
+        .delete()
+        .eq('id', id);
+      if (metadataError) {
+        console.error('File metadata deletion failed after object removal:', metadataError);
+        throw new Error('Storage file was removed, but its list record could not be deleted: ' + metadataError.message);
+      }
+
+      toast(t('fileDeleted'));
+      await Promise.all([loadAdminFiles(), loadFiles()]);
+    } catch (error) {
+      console.error('ToolNest file delete failed:', error);
+      toast('Delete failed: ' + (error?.message || String(error)));
+      deleteFileButton.disabled = false;
     }
-
-    const bucket=config.STORAGE_BUCKET||'public-files';
-    const {error:storageError}=await db.storage.from(bucket).remove([file.object_path]);
-    if(storageError){
-      console.error(storageError);
-      toast(storageError.message);
-      deleteFileButton.disabled=false;
-      return;
-    }
-
-    const {error:metadataError}=await db.from('public_files').delete().eq('id',id);
-    if(metadataError){
-      console.error(metadataError);
-      toast('File object deleted, but its library record could not be removed: '+metadataError.message);
-      await loadAdminFiles();
-      return;
-    }
-
-    toast(t('fileDeleted'));
-    await loadAdminFiles();
-    await loadFiles();
   });
 
   // Restore admin session on reload, but still verify database admin membership.
